@@ -29,3 +29,5 @@ Ein Skill besteht aus `SKILL.md` und bei Bedarf zugehörigen Vorlagen oder Hilfs
 Beispielauftrag: «Nutze den Skill define-system-design. Erarbeite mit mir für [System und Nutzeraufgabe] einen Design Brief. Verwende diese Referenzen, kläre nur wesentliche Lücken und baue zunächst noch keine Anwendung.» Ein Skill beschreibt ein Vorgehen; er wechselt weder automatisch das Modell noch erzeugt er von selbst einen unabhängigen Chat.
 
 [build-system: Mock-Gesamtbau oder begrenzter Bauversuch](.agents/skills/build-system/SKILL.md). Im neuen Implementierungschat den Skill aus diesem System-Repository aufrufen; er liest die gespeicherten Grundlagen und Issues selbst.
+
+Die [Moodle-Anleitung](https://moodle.zhaw.ch/mod/page/view.php?id=2193026) führt durch die Arbeitsschritte. Lest vor dem nächsten Schritt das vom Agenten genannte Kapitel und beachtet den Zielchat. Die Kapitelzuordnung steht im [PIV-Workflow](docs/course/PIV-WORKFLOW.md).

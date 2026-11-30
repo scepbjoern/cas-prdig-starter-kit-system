@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/scepbjoern/cas-prdig-starter-kit-common",
-  "version": "0.1.0-preview.6",
+  "version": "0.1.0-preview.7",
   "hashPolicy": "sha256-lf-text-v1",
   "files": {
-    "docs/course/COLLABORATION.md": "634e0948da64d8e568e64a26407b640d5dc056e4002067359c97edc73348ae0b",
+    "docs/course/COLLABORATION.md": "20268601438a66ec4aa9a56d48801971a156e3e3ae3e726ea334997b760f89f7",
     "docs/course/diagrams/01-ebenen-und-artefakte.svg": "eda7fd6f823fd1a624569bd1275e2c8446cce4244cb25ea8edea7c2b21ae821a",
     "docs/course/diagrams/02-mensch-und-agents-im-feature-piv.svg": "c29ff30686a28e1cf09209a477e3468e9f67e7cebdc07617aa704538e57c5fa1",
     "docs/course/diagrams/03-freie-visuelle-exploration.svg": "abc8b94b3dc0225a2b1b950b6050a1b14b56afc726917418380e4ec5f6f56c98",
@@ -16,21 +16,21 @@
     "docs/course/DIAGRAMS.md": "ee2fa6a769e2fe37f162b1d466aab18fc993c40d10cfbf2689fb363dbc21f18a",
     "docs/course/GLOSSARY.md": "27000a37dfb2c410a2191cb7c73d40783f17716a6ec90316a39aafbb99ffb9bb",
     "docs/course/MODEL-POLICY.md": "203790012b4f9cc2ce365b91fbac04c42681fdf62f7cf4b134467822aa35f872",
-    "docs/course/PIV-WORKFLOW.md": "1a412869e0cbca21cbbb0ffc36fc70d4f9559d5300c5ac9f0d7fbd97a5cf11cd",
+    "docs/course/PIV-WORKFLOW.md": "810ac1186e0bc7ba46f6019e1e8b12538dec26a6ddf4d47721ce12d39a9d97d9",
     "docs/course/PLANNING-DIALOGUE.md": "2442301396a6fbe58f0d4996fa801796958657554a941ff05e6e20c88b4660ee",
     "docs/course/TOOLS.md": "27a713a3a9fc1e818a6198234360cd8a102249b365426a4c5d8db09febf21726",
-    "docs/course/UPDATE-COURSE.md": "4169a8a2e21f2b00f4c0f0c47a51cf32ab067f73f95d319c7f1508606a3501b7",
+    "docs/course/UPDATE-COURSE.md": "805325c0b9bfe0c5d1b978c921467a70ce4d924b54928494183c1c510db9ade3",
     "templates/shared/HANDOFF.md": "67ff2cc87092cb4fae569303d90d00e056082580da9d3188b73840bb4d3c5279",
     "templates/shared/REVIEW.md": "6fe72d76343d1d878ad91c96adbbcfb2b7abc1f271923aa1565f7790f856fcee",
     "templates/shared/TEST-EVIDENCE.md": "0773725f1206324bb3521505b85766fc0f32af8b859297b09dafb81a759555ae",
     "tools/course/course-integrity.mjs": "dd2708d82632797ecf96f0c7cbdba16f82f54c95711f89415716b4096b1429fb",
     ".agents/skills/commit/SKILL.md": "90d19379983cdccb0b0f3b32eb4865858f602e6b8cf2f09fca981a12db945b58",
-    ".agents/skills/document/SKILL.md": "f77c49393a1a5c53d529f6da1af6d3d1f479d30965577467211dc5586f638206",
-    ".agents/skills/finish-release/SKILL.md": "b0275bc27dad69bf6a4cad50107d460f1780dfa431d9e884b1a25a6f1ecc5c97",
-    ".agents/skills/init-project/SKILL.md": "ac902422bd8b43ea099414f3d3d9b9472c5d46c90810332a94a9fa7e4f1ca19f",
-    ".agents/skills/integrate-architecture-review/SKILL.md": "7f59961c1590ec53c02f8e16e2aac39426a6b8c003514b7c3039d3b85b61d859",
+    ".agents/skills/document/SKILL.md": "39f49280c711c984682ab676546e0ad7a42c1ebcfe401fd9c0002315176cac81",
+    ".agents/skills/finish-release/SKILL.md": "0de47d5409f96cc4b13108c7aed488629d7ba74618186961d02e1d033d41ca56",
+    ".agents/skills/init-project/SKILL.md": "8989ee85970703f82ba0ba5826edd45ee7f8d62f11d7c7f64db2495295e1ee64",
+    ".agents/skills/integrate-architecture-review/SKILL.md": "98367529b4d086147ad8102981f5e01e17a1d9f94159b3119f57300eb6af6e05",
     ".agents/skills/prime/SKILL.md": "8d9f750223504932c7f0ef89fe4019f987799c564763e0e265fef1eccf7a6926",
     ".agents/skills/reflect-rules/SKILL.md": "d9d5f8db77eae0e6df206683e32649c61d390807f708f6d5d69490043bd115de",
-    ".agents/skills/review-architecture/SKILL.md": "b2a0230e9059813fb0938082c135d5b6bc14a87dffd8a9c25d1470bdc9a0b726"
+    ".agents/skills/review-architecture/SKILL.md": "759bf41388c7899ae544531fb920cd76e6a1cd0a708db9e7894126df1c7950e2"
   }
 }

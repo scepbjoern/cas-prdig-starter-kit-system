@@ -20,3 +20,7 @@ Für Mocks ist danach ein Gesamtauftrag für den vereinbarten Mockumfang im getr
 Bleibe im bisherigen System-Planungschat, in dem PRD, Design, Architektur und Reviewintegration entstanden sind. Dieser Chat übernimmt auch die Koordination; keinen zusätzlichen Pflichtchat verlangen. Bei fehlendem alten Chat aus gespeicherten aktuellen Quellen wieder einsteigen.
 
 Zeige nach der Abstimmung den gewählten Umfang, verlinkte Issues, Verantwortliche, Abhängigkeiten und echte offene Entscheidungen. Fordere dazu auf, die Arbeitsaufträge selbst zu lesen. Nenne den konkreten nächsten Schritt: reguläre Features mit plan-feature im Planungschat, anschliessend neuer Implementierer; Mocks normalerweise mit @build-system in einem neuen Implementierungschat; andere Systeme optional als begrenzter Bauversuch ebenfalls mit @build-system. Die gespeicherten Quellen und Issues tragen den Auftrag, kein langer manueller Übergabeprompt nötig. Aus slice-features heraus nicht selbst mit dem Bau beginnen.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Issues gemäss 6.3 selbst lesen lassen und Bauweg gemäss 6.4 wählen. Mock/vereinbarter Versuch: 6.5 und neuer Implementierungschat mit build-system. Regulär: 7.1 und plan-feature zunächst im bisherigen System-Planungschat. Nicht aus der Featureaufteilung automatisch implementieren.

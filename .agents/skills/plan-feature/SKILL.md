@@ -12,3 +12,9 @@ Schreibe docs/features/<id>.md nach FEATURE-PLAN.md, mit konkreten betroffenen B
 Implementiere diesen Plan nicht selbst. Übergib an B in einen frischen Kontext. Ein weiterer obligatorischer unabhängiger Feature-Plan-Review ist nicht vorgesehen.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Gespeicherten Plan und fachliche Prüfkriterien bestätigen lassen; Kapitel 7.1, neuer Implementierungschat mit implement-feature. Nicht selbst den eigenen Plan bauen.
+
+Wenn das Feature Start, Laufzeit, Konfiguration oder Dateninitialisierung verändert, entsprechende Wiederanlauf-Prüfschritte mit bestehendem Datenbestand aufnehmen. Bei sichtbaren Änderungen Design Brief und relevante visuelle Referenzen als Prüfgrundlage nennen. Keine pauschale zusätzliche Wiederanlaufplanung für jedes unabhängige Kleinfeature.

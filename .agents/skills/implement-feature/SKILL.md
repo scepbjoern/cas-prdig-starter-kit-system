@@ -12,3 +12,9 @@ Rufe validate-feature im selben Arbeitskontext auf. Behebe Befunde und wiederhol
 Ergänze mit document die Bedien-/Demohinweise und belegten Prüfungen; sichere eigene Änderungen mit commit. Lege das Ergebnis der verantwortlichen Person mit Status Abnahme ausstehend vor. Technische Fertigstellung und autonomer Zielabschluss sind keine menschliche Annahme.
 
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Nach Implementierung und eigener Validierung Kapitel 7.3 zur persönlichen fachlichen Prüfung nennen; konkrete Fehler hier nachbessern, Planänderungen zurück zum System-Planungschat. Keine weitere Pflicht zu einem separaten validate-feature-Chat.
+
+Stelle sicher, dass validate-feature die betroffenen Wiederanlauf- und Designprüfungen ausführt und document die tatsächlichen Start-/Bedienhinweise nachführt. Eigene Testprozesse kontrolliert beenden oder bei bewusst laufender Übergabe Zustand und gezieltes Beenden erklären; keine fremden Prozesse oder Bestände verändern.

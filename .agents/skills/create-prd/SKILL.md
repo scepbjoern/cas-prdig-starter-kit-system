@@ -5,6 +5,8 @@ description: "Erstellt ein System-PRD aus dem tatsächlichen Prototyp-Auftrag un
 
 # create-prd
 
+Prüfe vor schreibender Systemarbeit die bekannte Rolle dieses Chats. Ist dies der E2E-Planungschat, führe hier weder Systeminitialisierung noch Systemplanung aus, auch nicht auf «direkt weitermachen». Nenne die Übergabe gemäss docs/course/PIV-WORKFLOW.md: System, Repository, Verantwortung, gespeicherte E2E-Quellen und neuer beziehungsweise vorhandener zuständiger System-Planungschat im selben übergeordneten Codex-Projekt. Ein normaler frischer Systemchat arbeitet nach der Quellenprüfung ohne zusätzliche Rollenfreigabe weiter.
+
 Lies und beachte docs/course/PLANNING-DIALOGUE.md für fachliche Klärung, Fortschritt und Speichern. Bestätigte E2E-Entscheidungen aufgreifen, nicht erneut abfragen. Vertiefe nach dem E2E-Bauauftrag gezielt die für dieses System relevanten Digitalisierungspotenziale, Soll-Regeln und Datenbeschreibungen im Bericht und den Anhängen. Prüfe tatsächlichen Zugriff und nenne Fundstellen/IDs. Originalquellen konkretisieren den Auftrag; ausgelassene Funktionen nicht still zurückholen. Widersprüche oder Umfangserweiterungen mit der E2E-Koordination klären.
 
 
@@ -17,3 +19,7 @@ Pro System eine gemeinsame Planung führen: Jede Person bearbeitet ihr System; b
 Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln und Skill commit passend prüfen, gezielt committen und auf den vorgesehenen GitHub-Branch pushen; Remote-Stand prüfen. Offene fachliche Klärung und rein lesende Arbeit erzeugen keinen automatischen Speicherauftrag.
 
 Anforderungen, Akzeptanzkriterien, einzelne Testszenarien und fachliche Fähigkeiten/Features mit stabilen IDs gemäss COLLABORATION.md versehen, auch in neu ergänzten Tabellen und Listen. Vorhandene IDs erhalten, Fähigkeiten mit späteren Feature-Issues verknüpfen statt deren Statusliste zu duplizieren.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Gespeichertes PRD selbst lesen lassen; Kapitel 4.3, neuer unabhängiger Chat mit review-prd. Danach 4.4 und integrate-prd-review zurück im ursprünglichen System-Planungschat.

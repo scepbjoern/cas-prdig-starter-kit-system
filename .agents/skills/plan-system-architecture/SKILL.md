@@ -19,3 +19,7 @@ Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln 
 Lies profiles/web-next/PROFILE.md und dessen tatsächlich fixierte Paketdateien. Vor neuer Einrichtung die aktuellen Herstellerempfehlungen, Support- und Sicherheitshinweise mit dem datierten Kursprüfstand vergleichen. Stabile, etablierte und zusammenpassende Versionen bevorzugen; nicht automatisch latest und nicht ungeprüft historische Pins übernehmen. Prüfdatum, Node/npm und Paketversionen sowie begründete Abweichungen in der Architektur festhalten. Zusätzliche Bibliotheken bedarfsgerecht auf Kompatibilität prüfen. Das getestete Kursprofil ist eine belastbare Ausgangskombination, keine Garantie für jede Erweiterung.
 
 Vorhandene Anwendungen nicht bei jedem Aufruf automatisch upgraden. Beim beauftragten Profilwechsel deren eigene Paketdateien, Lockfile, Laufzeit und technische Architektur gezielt abgleichen; Fachumfang, Daten und Verträge erhalten. Geplante Versionen von tatsächlich installierten/geprüften unterscheiden. Mocks werden nach bestätigter Planung normalerweise als Gesamtumfang gebaut und gezielt nachgebessert; keine Pflicht zu einzelnen Feature Plans.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Gespeicherte Architektur selbst lesen lassen; Kapitel 4.7, neuer unabhängiger System-Reviewchat. Integration anschliessend zurück hier im Autorenchat.

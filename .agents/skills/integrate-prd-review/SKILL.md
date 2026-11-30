@@ -20,3 +20,7 @@ Erkläre die menschliche Prüfung: Die verantwortlichen Personen prüfen, ob die
 Sichere Änderungen und später eingehende Bestätigung jeweils gemäss commit samt geprüftem Push. Erkläre bereits vor der Bestätigung, welcher nächste Schritt danach möglich ist. Nach Zustimmung erreichten Planungsstand und konkreten Weiterweg nennen; verbleibende Grenzen sichtbar halten.
 
 Nach bestätigtem PRD: Bei GUI mit define-system-design die noch fehlenden Gestaltungsgrundlagen klären, anschliessend plan-system-architecture. Ohne GUI direkt zur Systemarchitektur. Vorhandene aktuelle Ergebnisse verwenden; wesentliche neue Erkenntnisse gezielt ins PRD zurückführen.
+
+## Moodle-Übergabe
+
+Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. PRD und Reviewbehandlung selbst lesen/fachlich bestätigen lassen; danach 4.5 und bei GUI Kapitel 5 im selben System-Planungschat. Ohne GUI direkt 4.6.
