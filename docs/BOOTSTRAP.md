@@ -10,7 +10,7 @@ Der Agent verwendet bootstrap-system. Menschen bestätigen fachlichen Umfang und
 6. npm run typecheck, npm run build und einen tatsächlichen Start prüfen. npm run dev -- --port 3101 verwendet den vorher vereinbarten Port. /api/health nennt die System-ID.
 7. Passende GUI-Prüfung mit npm run test:e2e ausführen; vorab einen Playwright-Browser installieren oder einen vorhandenen unterstützten Browser wählen. TEST_PORT steuert einen separaten Testport. Ein tatsächlich ausgeführter Test wird dokumentiert.
 
-Eine andere Systemart darf ein anderes Profil nutzen. Diese Vorschau liefert nur den Webkern; sie behauptet keine geprüften Windows-/Mac-Desktop-Stacks oder fertigen Auth-/Datenbankmodule.
+Eine andere Systemart darf ein anderes Profil nutzen. Für Camunda siehe [natives Camunda-8-Run-Profil](../profiles/camunda-8-run/PROFILE.md); tools/bootstrap.mjs bleibt auf web-next beschränkt. Das Webprofil liefert nur den Webkern; sie behauptet keine geprüften Windows-/Mac-Desktop-Stacks oder fertigen Auth-/Datenbankmodule.
 
 ## Datierter Webprofilstand
 
@@ -18,4 +18,4 @@ Vor dem Aufbau profiles/web-next/PROFILE.md lesen und die tatsächlich verwendet
 
 Das Kursprofil ist kein Upgrade-Skript für eine schon aufgebaute Anwendung. Bei vorhandenen eigenen Paketdateien eine beauftragte Migration mit Erhalt eigener Abhängigkeiten durchführen und passend nachtesten. Für einen Mock-Gesamtauftrag nach neutralem Bootstrap direkt den vereinbarten Umfang implementieren, validieren und zur menschlichen Abnahme geben; einzelne Feature Plans sind dafür keine Pflicht.
 
-bootstrap-system liefert das technische Fundament, nicht den vollständigen Gesamtbau. Für Mock-Umsetzung oder einen begrenzten Nicht-Mock-Bauversuch ruft der neue Implementierungschat build-system auf; dieser nutzt bootstrap-system bei Bedarf und übernimmt anschliessend Fachfunktionen, Prüfungen und Übergabe.
+bootstrap-system liefert das technische Fundament, nicht den vollständigen Gesamtbau. Für einen zusammenhängenden Gesamtbau oder begrenzten Bauversuch ruft der neue Implementierungschat build-system auf; dieser nutzt bootstrap-system bei Bedarf und übernimmt anschliessend Fachfunktionen, Prüfungen und Übergabe.

@@ -6,7 +6,7 @@ Ein Repository pro gebautem oder gemocktem System, für eine oder mehrere Person
 2. Ein gemeinsames System-PRD erstellen; Planungstiefe wählen: nur MVP, MVP detailliert mit Rest grob oder standardmässig gesamter vereinbarter Prototypumfang detailliert. Bei mehreren beteiligten Personen führt eine Person die Planung und stimmt sie mit den anderen ab. PRD in einem frischen unabhängigen Chat prüfen, Befunde im ursprünglichen Autorenchat integrieren und die Ergebnisse gemeinsam lesen.
 3. Bei GUI Designgrundsätze, danach System Architecture erarbeiten. Architektur in einem frischen unabhängigen Chat prüfen und Befunde im Autorenchat integrieren. Bestätigte fachliche Entscheidungen sichern.
 4. Im bisherigen System-Planungschat mit slice-features Umfang, Verantwortung und Abhängigkeiten festlegen; verlinkte Issues selbst lesen und den Bauweg wählen.
-5. Reguläre Features: plan-feature im Planungschat, implement-feature/validate-feature im neuen Implementierungschat. Mocks: @build-system im neuen Implementierungschat, Gesamtumfang bauen und gezielt nachbessern. Für andere Systeme ist build-system ein optionaler begrenzter Bauversuch in eigenem Versuchsbranch. bootstrap-system wird bei fehlendem Fundament genutzt. Anschliessend eure fachliche Prüfung und Abnahme.
+5. Reguläre Features: plan-feature im Planungschat, implement-feature/validate-feature im neuen Implementierungschat. Mocks: @build-system im neuen Implementierungschat, Gesamtumfang bauen und gezielt nachbessern. Auch andere Systeme können den ausgewählten Umfang zusammenhängend bauen und geprüften Code bewusst übernehmen; kein Pflichtneubau. Ein begrenzter Versuch bleibt bis zur Übernahme auf eigenem Branch. bootstrap-system wird bei fehlendem Fundament genutzt. Anschliessend eure fachliche Prüfung und Abnahme.
 
 ## Ablage
 
@@ -28,6 +28,10 @@ Ein Skill besteht aus `SKILL.md` und bei Bedarf zugehörigen Vorlagen oder Hilfs
 
 Beispielauftrag: «Nutze den Skill define-system-design. Erarbeite mit mir für [System und Nutzeraufgabe] einen Design Brief. Verwende diese Referenzen, kläre nur wesentliche Lücken und baue zunächst noch keine Anwendung.» Ein Skill beschreibt ein Vorgehen; er wechselt weder automatisch das Modell noch erzeugt er von selbst einen unabhängigen Chat.
 
-[build-system: Mock-Gesamtbau oder begrenzter Bauversuch](.agents/skills/build-system/SKILL.md). Im neuen Implementierungschat den Skill aus diesem System-Repository aufrufen; er liest die gespeicherten Grundlagen und Issues selbst.
+[build-system: Gesamtbau oder begrenzter Bauversuch](.agents/skills/build-system/SKILL.md). Im neuen Implementierungschat den Skill aus diesem System-Repository aufrufen; er liest die gespeicherten Grundlagen und Issues selbst.
 
 Die [Moodle-Anleitung](https://moodle.zhaw.ch/mod/page/view.php?id=2193026) führt durch die Arbeitsschritte. Lest vor dem nächsten Schritt das vom Agenten genannte Kapitel und beachtet den Zielchat. Die Kapitelzuordnung steht im [PIV-Workflow](docs/course/PIV-WORKFLOW.md).
+
+Weitere technische Grundlage: [Camunda 8 Run nativ](profiles/camunda-8-run/PROFILE.md), als eigener Dienst ohne Docker; Windows erprobt, andere Plattformen gesondert prüfen.
+
+[Lokale Ressourcen und abschliessende Bereinigung](docs/course/LOCAL-RESOURCES.md): Die Agents führen ein gemeinsames unversioniertes Register pro Projekt und Gerät. Nach Abschluss mit cleanup-project konkrete lokale Bestände prüfen und nach Bestätigung entfernen; GitHub bleibt erhalten.

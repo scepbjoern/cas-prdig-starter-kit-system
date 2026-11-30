@@ -1,0 +1,41 @@
+# Camunda 8 Run – natives Kursprofil
+
+## 1 Zweck und Prüfstand
+
+Stand 30.11.2026, preview.8. Eigener Workflow-Dienst für lokale Prototypen, **Camunda 8 Run ohne Docker**. Der Agent übernimmt Einrichtung und technische Prüfung; Menschen wählen fachliche BPMN-Abläufe und nehmen sie ab. Kein Ersatz für das eigene PRD, Schnittstellen oder eine Produktionskonfiguration.
+
+Erprobter Ausgangsstack: Windows x64, Camunda 8 Run **8.10.12**, gebündeltes Temurin **25.0.5.1**, H2. Im vorausgehenden Praxistest liefen Start/Stopp/Wiederanlauf, BPMN-User-Tasks, persistente Aufgabenbelege und ein separater Node-Worker (Node 24.22.3/npm 11.19.1) gegen einen ERP-Mock und Portal-Testempfänger. Das echte Webportal und macOS sind damit **nicht** als geprüft ausgewiesen. Der Profilprüfstand steht in VALIDATION.md des Kits.
+
+## 2 Einrichten
+
+1. Architektur, Dienstports und gewählten Umfang lesen; keinen Web-Next-Bootstrap in dieses System kopieren. Fehlende/abweichende Betriebsbedingungen klären. Unterlagen und Profilversion im Systemarchitekturplan festhalten.
+2. Passendes Herstellerpaket aus dem [Download-Center](https://downloads.camunda.cloud/release/camunda/c8run/8.10/) beziehen. Geprüftes Windows-Archiv: `camunda8-run-8.10-windows-x86_64.zip`, SHA-256 `4aac6ce7b17f06aa0ba3b63443402ed6019ea447bc6372a8d0f258b1f813f69f`. Downloadname allein fixiert keine Version: Inhalt und Prüfsumme prüfen. Bei Abweichung nicht als geprüften Stand verwenden, Version neu bewerten und nachtesten.
+3. Unter `.local/camunda/` entpacken; erwartet wird `c8run-8.10.12/c8run.exe` mit `jre/bin/java.exe`. Keine separate globale Java-Installation nötig für dieses Paket. Die Laufzeit und relevante Umgebungsänderungen gemäss `docs/course/LOCAL-RESOURCES.md` registrieren. `.local/` bleibt ignoriert; keine Laufzeitarchive oder Datenbanken nach GitHub.
+4. [Firewallhinweise](FIREWALL.md) prüfen. Der Starthelfer prüft Grundbedingungen, ändert aber keine Regeln. Das Profil setzt lokale Nutzung auf einem Gerät voraus; Mehrrechner-/Netzzugriff braucht eine bewusst angepasste Architektur und Prüfung.
+
+## 3 Start, Stopp und Wiederanlauf
+
+Aus dem System-Repository in PowerShell 7:
+
+```powershell
+.\profiles\camunda-8-run\camunda.ps1 check
+.\profiles\camunda-8-run\camunda.ps1 start
+Invoke-RestMethod http://127.0.0.1:8080/v2/topology
+.\profiles\camunda-8-run\camunda.ps1 stop
+```
+
+Normaler Wiederanlauf: denselben `start`-Befehl in einem neuen Terminal verwenden, vorhandene H2-/Workflow-Daten behalten. `-Runtime` erlaubt einen ausdrücklich gewählten absoluten Laufzeitordner, `-Port` einen abgestimmten REST-Port. Management bleibt im erprobten Profil auf 9600; gRPC/Cluster verwenden TCP 17600–17602. Der Helfer bricht bei belegten Ports ab. Bei bereits laufendem Dienst Zustand prüfen statt eine zweite Instanz oder pauschale Prozessbeendigung auszulösen. Stop nur für die tatsächlich zugeordnete Laufzeit aufrufen.
+
+Die Konfiguration bindet TCP an Loopback; **UDP 17602 wird in diesem Stand nicht dadurch auf Loopback beschränkt**, siehe FIREWALL.md. Lokale Demo-Anmeldung `demo`/`demo`, API ohne Authentifizierung, Autorisierung aus; keine vertraulichen Daten und keine Veröffentlichung dieses Entwicklungsdienstes im Netz. Der Agent weist den tatsächlich geprüften Zustand aus. Zurücksetzen lokaler Daten ist ein gesonderter Auftrag, kein normaler Startschritt.
+
+## 4 BPMN ausprobieren und anbinden
+
+`hello.bpmn` enthält eine neutrale User Task, keinen fachlichen Beispielprozess. Im aktuellen Desktop Modeler **c8run (local)** wählen, wenn die Verbindung bereit angezeigt wird. Andernfalls Self-Managed mit `http://127.0.0.1:8080/v2` und der zum lokalen Profil passenden Authentifizierung konfigurieren. Deploy, Instanz starten, Aufgabe in Tasklist übernehmen/abschliessen, Ergebnis in Operate prüfen. Bei anderem REST-Port die Verbindung entsprechend ändern. Alternativ automatisiert über REST deployen und prüfen.
+
+Webportal und Worker sind eigene Bausteine gemäss Systemgrenzen und E2E-Verträgen. REST-Basis `/v2`, benötigte Jobtypen, IDs, Übergaben und Wiederanlaufverhalten aus den eigenen Anforderungen ableiten. Einen Testempfänger als solchen kennzeichnen; echter Portalverbund braucht einen eigenen Nachweis. Keinen ERP-/Portal-Fallcode in dieses neutrale Profil übernehmen.
+
+## 5 Andere Plattformen und Quellen
+
+Camunda bietet native macOS-/Linux-Pakete. Dort passenden Herstellerstart und Firewallbedingungen separat prüfen, nicht den Windows-Helfer oder dessen Prüfnachweis übertragen. Kein stiller Docker-Ausweichweg. Der Agent hält fehlende Plattformprüfung offen.
+
+Herstellerquellen, geprüft am 30.11.2026: [Run-Überblick](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/), [Installation](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/), [Konfiguration/API](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/configuration/), [Modeler-Verbindung](https://docs.camunda.io/docs/components/modeler/desktop-modeler/connect-to-camunda-8/). Profilversion bewusst pflegen, keine ungeprüfte latest-Aktualisierung.

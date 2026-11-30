@@ -8,7 +8,7 @@ Der bestehende System-Planungschat organisiert auch Aufträge, Entscheidungen un
 Feature-Status: geplant → Umsetzung → Abnahme ausstehend → menschlich abgenommen → integriert. Abnahme kann nur aus tatsächlicher menschlicher Entscheidung entstehen. Bei Abnahme im Verbund eine Testumgebung herstellen, ohne technische Integration mit Annahme zu verwechseln.
 Parallel arbeitende Agents verwenden getrennte Branches/Worktrees und eigene Testports. Integration in den gemeinsamen Zielbranch nacheinander koordinieren. Pull Requests sind freiwillig. Fremde Arbeit erhalten; eigene Änderungen gezielt sichern.
 Interface/Data Contracts im E2E-Projekt sind führend. Im System-Projekt muss vor PRD/Bootstrap realer Lesezugriff bestehen. Architekturänderungen auf abhängige Dokumente, Tests und Systeme prüfen.
-Nach der Featureaufteilung sind schnelle Bauversuche in separatem Kontext möglich. Reine Experimente bleiben getrennt; ihr Code wird nicht in die systematische Umsetzung übernommen. Bei Mocks ist dagegen der Gesamtbau im System-Repository der Normalfall: Code behalten, gezielte Änderungen statt Pflichtplanung jedes Features. Planung und Umsetzung bleiben getrennt; Verträge, Tests und menschliche Abnahme gelten auch für Mocks.
+Nach der Featureaufteilung sind schnelle Bauversuche in separatem Kontext möglich. Versuche bleiben bis zur bewussten Übernahme getrennt. Nach passender Prüfung darf auch Nicht-Mock-Code weiterverwendet werden; kein Pflichtneubau. Bei Mocks ist der Gesamtbau im System-Repository der Normalfall: Code behalten, gezielte Änderungen statt Pflichtplanung jedes Features. Planung und Umsetzung bleiben getrennt; Verträge, Tests und menschliche Abnahme gelten auch für Mocks.
 Common-Kursdateien bleiben möglichst eingefroren. Eigene Regeln in docs/project-rules.md pflegen. Keine geheimen oder personenbezogenen Echtdaten in Beispiele oder öffentliche Repositories übernehmen.
 
 Lies zusätzlich docs/course/COLLABORATION.md: verständliche Fachkommunikation, nummerierte Vorlagen sowie Commit und Push gelten für alle Rollen. Erkläre relevante Bedeutung und nächsten Handlungsweg passend zur Frage, ohne starre Antwortstruktur oder unnötige Wiederholungen.
@@ -16,7 +16,7 @@ Ein beauftragter Speicher-/Abschlussstand umfasst passende Prüfung, gezielten C
 
 Im übergeordneten Codex-Projekt stets das tatsächliche Zielrepository und dessen Skills wählen; gleichnamige init-project-Skills nicht verwechseln. Fachliche Gesamtplanung früh ausreichend konkret, tatsächliche Umsetzungsauswahl später; Details stehen in PLANNING-DIALOGUE.md. Auch einzelne referenzierbare Inhaltsobjekte erhalten stabile IDs gemäss COLLABORATION.md.
 
-Im System-Repository führt build-system den regulären Mock-Gesamtbau oder einen optionalen Nicht-Mock-Bauversuch im neuen Implementierungschat aus. Ein reiner Versuch bleibt auf eigenem Versuchsbranch, bei Parallelität in eigenem Worktree. bootstrap-system richtet bei Bedarf nur das Fundament ein. Feature-PIV bleibt der andere Umsetzungsweg; keine Pflicht zu Feature Plans beim Gesamtbau.
+Im System-Repository führt build-system den ausgewählten Gesamtumfang oder einen vereinbarten begrenzten Bauversuch im neuen Implementierungschat aus. Ein reiner Versuch bleibt auf eigenem Versuchsbranch, bei Parallelität in eigenem Worktree. bootstrap-system richtet bei Bedarf nur das Fundament ein. Feature-PIV bleibt der andere Umsetzungsweg; keine Pflicht zu Feature Plans beim Gesamtbau.
 
 ## Zuständigkeit und nächster Kursschritt
 
@@ -25,3 +25,5 @@ Der E2E-Planungschat verantwortet Prototype Brief, Solution Architecture, gemein
 Die Übergabe nennt Systemname/ID, Verantwortung, Zielrepository und erreichbare gespeicherte E2E-Quellen. Einen vorhandenen passenden System-Planungschat weiterverwenden, sonst einen neuen Chat im bestehenden übergeordneten Codex-Projekt mit getrennten Repo-Unterordnern beginnen. Keine Pflicht zu separaten Codex-Projekten oder konkurrierenden PRDs. Beim System-Einstieg bekannte Chatrolle und tatsächliches Zielrepository prüfen; keine technische Erkennung unbekannter fremder Chathistorie behaupten. Normale frische Systemchats benötigen keine zusätzliche Bestätigung dieser Rollenregel.
 
 Lies die Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Fachliche Abschlüsse nennen die nötige menschliche Prüfung, den passenden Moodle-Link und den Zielchat. Der bisherige Chat setzt nur innerhalb seiner Rolle fort; technische Hilfsschritte benötigen keinen neuen Navigationsblock.
+
+Bei Einrichtung, Codebau und Tests docs/course/LOCAL-RESOURCES.md anwenden: gemeinsame gerätelokale Erfassung eigener Nebenressourcen/Systemänderungen und gezielte Bereinigung. cleanup-project ist ein gesonderter Abschlussauftrag, keine automatische Löschung nach Abnahme.

@@ -18,3 +18,5 @@ Beauftragte eigene Ergebnisänderungen gemäss den gemeinsamen Sicherungsregeln 
 Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Nach Implementierung und eigener Validierung Kapitel 7.3 zur persönlichen fachlichen Prüfung nennen; konkrete Fehler hier nachbessern, Planänderungen zurück zum System-Planungschat. Keine weitere Pflicht zu einem separaten validate-feature-Chat.
 
 Stelle sicher, dass validate-feature die betroffenen Wiederanlauf- und Designprüfungen ausführt und document die tatsächlichen Start-/Bedienhinweise nachführt. Eigene Testprozesse kontrolliert beenden oder bei bewusst laufender Übergabe Zustand und gezieltes Beenden erklären; keine fremden Prozesse oder Bestände verändern.
+
+Für Nebenressourcen, Systemänderungen und Bereinigung docs/course/LOCAL-RESOURCES.md anwenden; gemeinsames Register des aktuellen Geräts pflegen.

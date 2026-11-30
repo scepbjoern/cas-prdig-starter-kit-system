@@ -1,0 +1,46 @@
+server:
+  address: 127.0.0.1
+management:
+  server:
+    address: 127.0.0.1
+    port: 9600
+camunda:
+  api:
+    grpc:
+      address: 127.0.0.1
+      port: 17600
+  cluster:
+    network:
+      host: 127.0.0.1
+      advertised-host: 127.0.0.1
+      command-api:
+        port: 17601
+      internal-api:
+        port: 17602
+  data:
+    secondary-storage:
+      type: rdbms
+      rdbms:
+        url: jdbc:h2:file:./camunda-data/h2db
+        username: sa
+        password:
+        flushInterval: PT0.5S
+        queueSize: 1000
+  process-instance-creation:
+    business-id-uniqueness-enabled: true
+  security:
+    initialization:
+      users:
+        - username: demo
+          password: demo
+          name: Demo
+          email: demo@example.test
+      defaultRoles:
+        admin:
+          users:
+            - demo
+    authentication:
+      method: BASIC
+      unprotected-api: true
+    authorizations:
+      enabled: false

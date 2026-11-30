@@ -22,3 +22,5 @@ Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs
 Beim ersten nutzbaren Stand sowie nach Änderungen an Laufzeit, Start, Konfiguration oder Dateninitialisierung den dokumentierten Start aus einem neuen Benutzerterminal, kontrolliertes Stoppen und erneuten Start mit bestehendem Datenbestand tatsächlich prüfen. Laufzeitunterschiede und bereits laufende eigene Prozesse berücksichtigen; fremde Prozesse und Daten schützen. Keine vollständige Wiederholung bei unveränderten Startbedingungen nach jeder Kleinänderung.
 
 Bei GUI die tatsächlich dargestellten betroffenen Ansichten gegen Design Brief und vorhandene visuelle Referenzen prüfen, nicht nur Klickabläufe. Eigene Testprozesse kontrolliert beenden oder den bewusst laufenden Zustand samt Stoppweg übergeben. Prüfnachweis nennt Umfang, tatsächliche Umgebung und Grenzen.
+
+Für Nebenressourcen, Systemänderungen und Bereinigung docs/course/LOCAL-RESOURCES.md anwenden; gemeinsames Register des aktuellen Geräts pflegen.

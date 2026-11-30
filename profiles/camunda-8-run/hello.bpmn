@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_course_hello" targetNamespace="https://example.invalid/course">
+  <bpmn:process id="course_hello" name="Kursprofil – Aufgabe prüfen" isExecutable="true">
+    <bpmn:startEvent id="start"><bpmn:outgoing>to_task</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="check" name="Testaufgabe prüfen"><bpmn:extensionElements><zeebe:userTask /></bpmn:extensionElements><bpmn:incoming>to_task</bpmn:incoming><bpmn:outgoing>to_end</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="end"><bpmn:incoming>to_end</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="to_task" sourceRef="start" targetRef="check" />
+    <bpmn:sequenceFlow id="to_end" sourceRef="check" targetRef="end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="course_hello">
+    <bpmndi:BPMNShape id="StartShape" bpmnElement="start"><dc:Bounds x="120" y="130" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="TaskShape" bpmnElement="check"><dc:Bounds x="210" y="108" width="120" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="EndShape" bpmnElement="end"><dc:Bounds x="390" y="130" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow1" bpmnElement="to_task"><di:waypoint x="156" y="148" /><di:waypoint x="210" y="148" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow2" bpmnElement="to_end"><di:waypoint x="330" y="148" /><di:waypoint x="390" y="148" /></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
