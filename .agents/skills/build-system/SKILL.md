@@ -19,6 +19,8 @@ Prüfe Git-Status, aktuellen Branch und Remote. Erhalte fremde Änderungen, best
 
 Erzeuge bei fehlendem technischen Fundament mit bootstrap-system den passenden Startpunkt, danach kehre zu diesem Gesamtbauauftrag zurück. Lies das zur Architektur passende datierte Profil (Web-Next oder Camunda 8 Run); bestehende Anwendungen weder neu bootstrappen noch ungefragt upgraden. Benötigte zusätzliche Pakete auf Kompatibilität prüfen. Das Profil allein ist keine Fachanwendung.
 
+Bei nativem Camunda vor jedem Erststart die zentrale Start-/Firewallregel in profiles/camunda-8-run/PROFILE.md und FIREWALL.md anwenden und den Hinweis zur Windows-Abfrage unmittelbar vor den Startbefehl der eigenen Anleitung setzen; keine automatische Firewallfreigabe.
+
 ## 3 Zusammenhängend implementieren
 
 Baue den gewählten Umfang in sinnvollen internen Schritten ohne einzelne plan-feature-Aufrufe und ohne Pflichtstopps nach technischen Tasks. Kleine offene technische oder gestalterische Details darfst du als sichtbar dokumentierte Annahmen entscheiden. Anforderungen, Schnittstellen, Datenhoheit, fachliche Kernregeln und bestätigte Betriebsform nicht still ändern. Bei einem echten Konflikt das Problem und Optionen erklären und die nötige Architekturentscheidung klären; einen alternativen Lauf nicht als Nachweis der vorgegebenen Umgebung ausgeben. Echte fachliche Konflikte gezielt zur Entscheidung zurückgeben; die führende Planung bleibt im System-Planungschat.

@@ -1,3 +1,11 @@
+## Nachprüfung 0.1.0-preview.10 – 01.12.2026
+
+- System-Kit: drei Tests bestanden, darunter elf simulierte Firewallzustände (UDP-/Alle-Protokolle-Freigabe, aktive/inaktive Profile, TCP, Gegenstelle Loopback, fremde Anwendung, deaktivierte/ausgehende/blockierende Regel, deaktivierte Firewall, eingehend erlaubender Standard). Java-Pfad, Profile und administrative Klärung geprüft; simulierte Zustände unverändert. PowerShell-Syntax geprüft. E2E-Kit: fünf bestehende Tests bestanden.
+- Aktualisierten Camunda-Helfer auf Windows mit vorhandener Camunda-8.10.12-Laufzeit im Modus check tatsächlich ausgeführt: Pfad und grundlegende Firewallbedingungen bestanden. Kein Dienst gestartet/gestoppt, keine Firewallregel geändert. Common-Verteilvorschau bestätigt 34 unveränderte Dateien je Kit, weiterhin Common preview.9.
+- Erststart-Anleitung gelesen: Gesamtverbund pro Rechner, Windows-Netzwerkfreigabe auch privat verweigern direkt vor dem Start, UDP-Socket nicht mit Freigabebedarf verwechseln, Erfolg über Topologie/Health und fachlichen Ablauf prüfen, vorhandene Regel separat administrativ klären. init-project benötigt keinen Firewallzusatz, da es keinen Dienst startet; bootstrap-system, build-system, implement-feature, Systemarchitekturplanung und validate-e2e referenzieren das zentrale Profil.
+- Interner Praxisnachweis eines vollständigen technischen Windows-Verbundlaufs mit echtem Portal/Workflow/ERP-Mock nach gezielter Regelklärung ausgewertet. Tatsächlich verwendete projektspezifische Startanleitung abgeglichen: Ablehnen der Erststart-Abfrage fehlte; vorhandene Freigabe wurde zu pauschal als zu deaktivieren beschrieben. Projektspezifische Helfer/Anleitungen werden durch ein Kursupdate nicht automatisch migriert.
+- Grenzen: kein erneuter kompletter Camunda-Start-/BPMN-/E2E-Lauf mit dem geänderten Kurshelfer, kein tatsächlicher neuer Windows-Firewalldialog, kein neuer Modell-Dialogtest, kein macOS- oder Zweitgeräte-Netzabschirmungstest. Grundcheck ist keine vollständige Regel-/Gruppenrichtlinienanalyse. Der technische Praxisnachweis ersetzt keine fachliche Gruppenabnahme.
+
 ## Nachprüfung 0.1.0-preview.9 – 01.12.2026
 
 - 16 bestehende Werkzeugtests bestanden (Common 9/E2E 5/System 2). Werkzeuge und Profile unverändert; gemeinsame Anweisungen über den vorhandenen Verteilweg übernommen, 34 Manifestdateien je Ziel.

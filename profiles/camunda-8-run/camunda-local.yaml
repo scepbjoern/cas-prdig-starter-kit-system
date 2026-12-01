@@ -1,3 +1,8 @@
+# Lokaler Vorführverbund pro Rechner: HTTP/TCP über 127.0.0.1.
+# Lokal über Loopback, ohne eingehende Firewallfreigabe; Firewall aktiv lassen.
+# Zeebe 8.10.12 kann trotzdem UDP 17602 an allen Adressen öffnen.
+# Bei Java-Netzwerkabfrage Freigabe verweigern, auch im privaten Profil.
+# Bestehende Freigaben nur lesend prüfen; separate Klärung siehe FIREWALL.md.
 server:
   address: 127.0.0.1
 management:

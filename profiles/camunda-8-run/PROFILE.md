@@ -2,25 +2,37 @@
 
 ## 1 Zweck und Prüfstand
 
-Stand 30.11.2026, preview.8. Eigener Workflow-Dienst für lokale Prototypen, **Camunda 8 Run ohne Docker**. Der Agent übernimmt Einrichtung und technische Prüfung; Menschen wählen fachliche BPMN-Abläufe und nehmen sie ab. Kein Ersatz für das eigene PRD, Schnittstellen oder eine Produktionskonfiguration.
+Stand 01.12.2026, preview.10. Eigener Workflow-Dienst für lokale Prototypen, **Camunda 8 Run ohne Docker**. Der Agent übernimmt Einrichtung und technische Prüfung; Menschen wählen fachliche BPMN-Abläufe und nehmen sie ab. Kein Ersatz für das eigene PRD, Schnittstellen oder eine Produktionskonfiguration.
 
-Erprobter Ausgangsstack: Windows x64, Camunda 8 Run **8.10.12**, gebündeltes Temurin **25.0.5.1**, H2. Im vorausgehenden Praxistest liefen Start/Stopp/Wiederanlauf, BPMN-User-Tasks, persistente Aufgabenbelege und ein separater Node-Worker (Node 24.22.3/npm 11.19.1) gegen einen ERP-Mock und Portal-Testempfänger. Das echte Webportal und macOS sind damit **nicht** als geprüft ausgewiesen. Der Profilprüfstand steht in VALIDATION.md des Kits.
+Erprobter Ausgangsstack: Windows x64, Camunda 8 Run **8.10.12**, gebündeltes Temurin **25.0.5.1**, H2. Im vorausgehenden Praxistest liefen Start/Stopp/Wiederanlauf, BPMN-User-Tasks, persistente Aufgabenbelege und ein separater Node-Worker (Node 24.22.3/npm 11.19.1) gegen einen ERP-Mock und Portal-Testempfänger. Ein anschliessender Windows-Praxistest bestätigt auch einen vollständigen technischen Durchstich mit echtem Portal, Worker und ERP-Mock nach gezielter Firewallklärung. Das ist kein erneuter Kompletttest dieses Profilhelfers; macOS, weitere Geräte und fachliche Gruppenabnahme bleiben offen. Der Profilprüfstand steht in VALIDATION.md des Kits.
 
 ## 2 Einrichten
 
 1. Architektur, Dienstports und gewählten Umfang lesen; keinen Web-Next-Bootstrap in dieses System kopieren. Fehlende/abweichende Betriebsbedingungen klären. Unterlagen und Profilversion im Systemarchitekturplan festhalten.
 2. Passendes Herstellerpaket aus dem [Download-Center](https://downloads.camunda.cloud/release/camunda/c8run/8.10/) beziehen. Geprüftes Windows-Archiv: `camunda8-run-8.10-windows-x86_64.zip`, SHA-256 `4aac6ce7b17f06aa0ba3b63443402ed6019ea447bc6372a8d0f258b1f813f69f`. Downloadname allein fixiert keine Version: Inhalt und Prüfsumme prüfen. Bei Abweichung nicht als geprüften Stand verwenden, Version neu bewerten und nachtesten.
 3. Unter `.local/camunda/` entpacken; erwartet wird `c8run-8.10.12/c8run.exe` mit `jre/bin/java.exe`. Keine separate globale Java-Installation nötig für dieses Paket. Die Laufzeit und relevante Umgebungsänderungen gemäss `docs/course/LOCAL-RESOURCES.md` registrieren. `.local/` bleibt ignoriert; keine Laufzeitarchive oder Datenbanken nach GitHub.
-4. [Firewallhinweise](FIREWALL.md) prüfen. Der Starthelfer prüft Grundbedingungen, ändert aber keine Regeln. Das Profil setzt lokale Nutzung auf einem Gerät voraus; Mehrrechner-/Netzzugriff braucht eine bewusst angepasste Architektur und Prüfung.
+4. [Firewallhinweise](FIREWALL.md) vor dem ersten Start lesen und in die projektspezifische Startanleitung übernehmen. **Der gesamte Vorführverbund läuft auf demselben Rechner:** Portal, ERP-Mock, Worker und Camunda-REST kommunizieren per HTTP über TCP auf `127.0.0.1`. Jeder Vorführrechner startet seinen eigenen lokalen Verbund; kein Rechner stellt Camunda für die anderen bereit. Betriebsform: **lokal über Loopback, ohne eingehende Firewallfreigabe**. Abweichender Netzzugriff ist ein eigener Architekturauftrag.
 
 ## 3 Start, Stopp und Wiederanlauf
 
 Aus dem System-Repository in PowerShell 7:
 
+Zuerst die lesende Vorprüfung; `check` startet nichts und ändert keine Firewallregel:
+
 ```powershell
 .\profiles\camunda-8-run\camunda.ps1 check
+```
+
+**Unmittelbar vor dem ersten Start:** Die Windows-Firewall bleibt aktiv. Fragt Windows nach Netzwerkzugriff für die gebündelte `java.exe`, **Freigabe verweigern – auch für private Netzwerke** («Abbrechen» bzw. «Nicht zulassen», je nach Dialog). Für diesen lokalen Verbund keine eingehende TCP-/UDP-Ausnahme anlegen. Zeebe kann intern UDP `17602` öffnen; das ist kein Grund für eine Freigabe aus dem Netzwerk. Meldet die Vorprüfung eine vorhandene Freigabe, zuerst die administrative Klärung nach [FIREWALL.md](FIREWALL.md) durchführen lassen, nicht den Helfer umgehen.
+
+```powershell
 .\profiles\camunda-8-run\camunda.ps1 start
 Invoke-RestMethod http://127.0.0.1:8080/v2/topology
+```
+
+**Start erkennen:** Der Topologieaufruf liefert HTTP 200 und die erwartete Broker-/Partitionstopologie. Ein erfolgreicher Launcher allein genügt nicht; während des Hochlaufs den Aufruf erneut versuchen. Danach BPMN bereitstellen und Worker, ERP-Mock und Portal nach deren Anleitungen starten. Alle vereinbarten Health-/Bereitschaftsprüfungen müssen die richtigen Systemidentitäten und Bereitschaft bestätigen; anschliessend den fachlichen E2E-Ablauf prüfen. Bei Fehlern zuerst Ausgabe/Logs und Dienstzuordnung prüfen, nicht pauschal die Firewall freigeben.
+
+```powershell
 .\profiles\camunda-8-run\camunda.ps1 stop
 ```
 

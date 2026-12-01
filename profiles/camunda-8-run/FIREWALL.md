@@ -1,19 +1,29 @@
 # Windows-Firewall für das lokale Camunda-Profil
 
-## 1 Tatsächlichen Zustand prüfen
+## 1 Vor dem ersten Start
 
-Im erprobten Camunda-8.10.12-Stand bindet Zeebes UDP-Dienst auf allen Adressen. TCP-Loopback-Einstellungen beseitigen das nicht. [Versionsbezogener Quellverweis](https://github.com/camunda/camunda/blob/8.10.12/zeebe/atomix/cluster/src/main/java/io/atomix/cluster/messaging/impl/NettyUnicastService.java). Deshalb die aktive Windows-Firewall und wirksame Regeln prüfen. Eine explizite Freigabe kann den eingehenden Standard-Block übersteuern; eine schmalere Regel allein hebt eine breite Freigabe nicht auf ([Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules)).
+Der gesamte Vorführverbund läuft auf demselben Rechner. Portal, ERP-Mock, Worker und Camunda-REST kommunizieren per HTTP über TCP auf `127.0.0.1`; jeder Vorführrechner startet seinen eigenen Verbund. Die Betriebsform lautet **lokal über Loopback, ohne eingehende Firewallfreigabe**.
 
-Der Agent ermittelt den absoluten Pfad **dieser gebündelten** `jre/bin/java.exe`, aktive Profile und eingehende UDP-/Alle-Protokolle-Regeln für diese Anwendung sowie relevante portweite/verwaltete Regeln. Der Starthelfer prüft nur aktive Profile und anwendungsbezogene Freigaben; er ist keine vollständige Firewallanalyse. Keine pauschale Abschirmungszusage aus einer Listenerliste ableiten.
+**Die Windows-Firewall bleibt aktiv. Wenn Windows beim Start nach Netzwerkzugriff für die gebündelte `jre/bin/java.exe` fragt, die Freigabe verweigern – auch für private Netzwerke.** Je nach Dialog «Abbrechen» oder «Nicht zulassen» wählen. Diesen Hinweis in jeder abgeleiteten Startanleitung unmittelbar vor den ersten Startbefehl setzen. Keine Freigabe als normalen Einrichtungsschritt empfehlen.
 
-## 2 Gezielte Abhilfe
+Zeebe kann in Camunda 8 Run 8.10.12 intern einen UDP-Socket auf Port `17602` an allen Adressen öffnen. TCP-Loopback-Einstellungen beseitigen das nicht. Dieser interne Socket ist **keine Voraussetzung für eine eingehende UDP-Freigabe**. Nicht behaupten, UDP sei an Loopback gebunden. [Versionsbezogener Quellverweis](https://github.com/camunda/camunda/blob/8.10.12/zeebe/atomix/cluster/src/main/java/io/atomix/cluster/messaging/impl/NettyUnicastService.java).
 
-Im Praxistest genügte es, eine bereits vorhandene eingehende UDP-Freigabe genau für diese lokale Java-Datei zu deaktivieren; die aktiven Profile blockierten eingehend standardmässig. Das ist eine bedingte Lösung, keine allgemeine Anweisung, alle Java- oder Firewallregeln zu ändern.
+## 2 Vorhandene Regeln lesend prüfen
 
-Der Agent zeigt die tatsächlich betroffene Regel mit eindeutiger ID, Anwendungspfad, Profilen und vorherigem Zustand. Nur nach dafür erteilter Zustimmung deaktivieren; bei nötigen Administratorrechten den konkreten geprüften Befehl für die Person bereitstellen. Gruppenrichtlinien respektieren. Änderung im gerätelokalen Register als `setting` mit vorherigem Zustand und Wiederherstellungsweg festhalten, auch wenn der Mensch den Befehl ausführt. Keine automatischen Firewallmutationen im Profilskript.
+`camunda.ps1 check` und `start` prüfen die aktiven Firewallprofile auf aktivierte Firewall und eingehenden Standard-Block sowie aktive eingehende UDP-/Alle-Protokolle-Freigaben für genau die gebündelte Java-Datei. Eine explizite Freigabe kann den Standard-Block übersteuern ([Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules)). Der Helfer ändert keine Regeln.
 
-Danach nativen Start, lokale Kommunikation, Stopp und Wiederanlauf prüfen. Falls Netzabschirmung nachzuweisen ist, gezielter Gegentest von einem zweiten Gerät plus passender Firewallnachweis; im ursprünglichen Praxistest war dieser Gegentest noch offen. Eine Firewall-Abhilfe ist nicht dasselbe wie tatsächliche UDP-Loopback-Bindung. Bei nicht erfüllbaren Vorgaben Entscheidung klären statt Docker still einzusetzen.
+Bei einem Treffer stoppt **der Starthelfer** vor dem Camunda-Start. Seine Meldung nennt den absoluten Java-Pfad, Regelname, betroffene Profile und administrative Klärung. Das bedeutet nicht, dass Camunda eine UDP-Freigabe zum Funktionieren braucht. Meldung an den Agenten bzw. die zuständige Windows-Administration geben; weder die Firewall ausschalten noch den Prüfschritt umgehen.
 
-## 3 Später bereinigen
+Der Check ist keine vollständige Firewallanalyse: portweite Regeln für beliebige Anwendungen, Gruppenrichtlinien, alternative Schreibweisen von Anwendungspfaden und Netzwerkfilter können zusätzliche Prüfung erfordern. Inaktive Profile werden nicht als aktueller Startblocker gewertet; nach Netzwerk-/Profilwechsel erneut prüfen. Eine Listenerliste oder ein erfolgreicher `check` allein beweist keine Netzabschirmung.
 
-Beim Aufräumen aktuelle Regel und protokollierten Zustand vergleichen. Nicht blind eine UDP-Freigabe wieder aktivieren. Projekt-exklusive selbst angelegte Regeln gegebenenfalls gezielt entfernen; bei fremden oder inzwischen geänderten Regeln auslassen und erläutern. Gemeinsam genutzte Laufzeiten und globale Firewalleinstellungen bleiben unberührt.
+## 3 Gezielte administrative Klärung und Nachtest
+
+Der Agent beziehungsweise die Administration identifiziert die betroffene Regel eindeutig und zeigt Anwendungspfad, Profile und vorherigen Zustand. **Eine Regeländerung ist ein separater, ausdrücklich freigegebener Schritt.** Falls nötig, den konkreten geprüften Administratorbefehl für genau diese Regel bereitstellen; keine pauschale Änderung aller Java-Regeln. Gruppenrichtlinien respektieren. Änderungen gemäss `docs/course/LOCAL-RESOURCES.md` im gerätelokalen Register als `setting` mit vorherigem Zustand und Wiederherstellungsweg erfassen, auch wenn die Person den Befehl ausführt.
+
+Im dokumentierten Windows-Praxistest verweigerte der Starthelfer wegen einer breiten eingehenden UDP-Freigabe im privaten Profil den Start. Nach gezielter Deaktivierung genau dieser Regel bestand der vollständige technische E2E-Durchstich mit echtem Portal, Worker und ERP-Mock. Das ist ein Praxisbeleg für diese Konfiguration, keine pauschale Plattformgarantie oder fachliche Abnahme. Der interne Beleg ist im Maintainer-Nachweis vom 01.12.2026 festgehalten; private Fallunterlagen werden nicht im öffentlichen Profil veröffentlicht.
+
+Nach der Klärung `check` erneut ausführen, nativ starten und die Topologie unter `http://127.0.0.1:8080/v2/topology` sowie die projektspezifischen Health-Endpunkte prüfen (siehe [Startanleitung](PROFILE.md#3-start-stopp-und-wiederanlauf)). Danach fachlichen Ablauf, Stopp und Wiederanlauf prüfen. Ein Gegentest von einem anderen Gerät zur Netzabschirmung ist ein eigener Nachweis; er wurde mit dieser Profilkorrektur nicht ausgeführt. Bei nicht erfüllbaren Vorgaben klären statt Docker still einzusetzen.
+
+## 4 Später bereinigen
+
+Aktuelle Regel und protokollierten Zustand vergleichen. Nicht blind eine UDP-Freigabe wieder aktivieren. Projekt-exklusive selbst angelegte Regeln gegebenenfalls gezielt entfernen; fremde oder inzwischen geänderte Regeln auslassen und erläutern. Gemeinsam genutzte Laufzeiten und globale Firewalleinstellungen bleiben unberührt.

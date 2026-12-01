@@ -15,15 +15,13 @@ $config=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'camunda-local.yaml'
 $relativeConfig=[IO.Path]::GetRelativePath($runtimePath,$config)
 if ($Action -ne 'stop') {
     $java=(Resolve-Path -LiteralPath $java).Path
-    $policy=New-Object -ComObject HNetCfg.FwPolicy2
-    $currentProfiles=$policy.CurrentProfileTypes
-    foreach ($profile in @(1,2,4)) {
-        if (($currentProfiles -band $profile) -and ((!$policy.FirewallEnabled($profile)) -or $policy.DefaultInboundAction($profile) -ne 0)) {
-            throw 'Aktives Firewallprofil ist nicht mit eingehendem Standard-Block konfiguriert; Umgebung gezielt prüfen, keine automatische Änderung.'
-        }
+    . (Join-Path $PSScriptRoot 'firewall-check.ps1')
+    if ($Action -eq 'start') {
+        Write-Host "Lokaler Verbund auf diesem Rechner über 127.0.0.1, ohne eingehende Firewallfreigabe. Windows-Firewall aktiv lassen. Bei Netzwerkabfrage für ${java}: Freigabe verweigern, auch für private Netzwerke."
     }
-    $rules=@($policy.Rules | Where-Object { $_.Enabled -and $_.ApplicationName -eq $java -and $_.Direction -eq 1 -and $_.Protocol -in 17,256 -and $_.Action -eq 1 -and ($_.Profiles -band $currentProfiles) -and $_.RemoteAddresses -notin '127.0.0.1','::1','127.0.0.1,::1' })
-    if ($rules.Count) { throw 'Eingehende UDP-Freigabe für diese Java-Laufzeit vorhanden. Gezielte Prüfung/Abhilfe gemäss FIREWALL.md erforderlich.' }
+    try { $policy=New-Object -ComObject HNetCfg.FwPolicy2 }
+    catch { throw "Firewallzustand für Java=$java nicht lesbar. Administrative Klärung nach FIREWALL.md nötig; keine Freigabe anlegen und Prüfung nicht umgehen. Ursache: $($_.Exception.Message)" }
+    Assert-CamundaFirewall -Policy $policy -JavaPath $java
     if ($Action -eq 'check') { Write-Output 'Pfad und grundlegende Firewallbedingungen geprüft; keine Garantie gegen weitere Port-/Gruppenregeln. Siehe FIREWALL.md.'; return }
     $occupied=@(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in @($Port,9600,17600,17601,17602) })
     if ($occupied.Count) { throw 'Benötigte Ports sind bereits belegt. Bestehenden Dienst zuordnen; keine fremden Prozesse stoppen.' }

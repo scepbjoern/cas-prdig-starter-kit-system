@@ -24,4 +24,4 @@ Vorhandene Anwendungen nicht bei jedem Aufruf automatisch upgraden. Beim beauftr
 
 Nutze die Abschlussregel und die direkten Links aus der Kapitelzuordnung in docs/course/PIV-WORKFLOW.md. Gespeicherte Architektur selbst lesen lassen; Kapitel 4.7, neuer unabhängiger System-Reviewchat. Integration anschliessend zurück hier im Autorenchat.
 
-Für Camunda das Profil profiles/camunda-8-run/PROFILE.md verwenden: native Betriebsform und tatsächlich erprobte Plattformgrenzen beachten; keine Docker-Alternative still einsetzen.
+Für Camunda das Profil profiles/camunda-8-run/PROFILE.md verwenden: lokalen Gesamtverbund pro Vorführrechner samt zentraler Start-/Firewallregel und tatsächlich erprobten Plattformgrenzen berücksichtigen; keine Docker-Alternative still einsetzen.

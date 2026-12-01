@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.0-preview.10 – 01.12.2026
+
+- Nativer Camunda-Erststart: lokaler Gesamtverbund pro Gerät ohne eingehende Firewallfreigabe; Windows-Abfrage ablehnen.
+- Zentrale Profilregel aus Einrichtung, Bau und E2E-Prüfung referenziert; vorhandene Freigaben lesend mit Java-Pfad und Profil diagnostizieren, administrative Änderung separat.
+- Common-Inhalte unverändert auf preview.9; keine automatische Migration bestehender projektspezifischer Starthelfer.
+
 ## 0.1.0-preview.9 – 01.12.2026
 
 - E2E-Kurzaufruf führt von vorhandenen Systemständen über Vorbereitung/Start zur fachlichen Prüfung.
