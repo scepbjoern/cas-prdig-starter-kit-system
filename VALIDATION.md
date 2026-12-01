@@ -1,3 +1,7 @@
+## Nachprüfung 0.1.0-preview.12 – 01.12.2026
+
+- Reine Präzisierung der Plattform-/Zielvorgabe: Skills, README, Multi-Repo-Anleitung und Profile auf Windows plus macOS abgeglichen; keine Werkzeug-/Laufzeitänderung. Prüfungen aus preview.11 bleiben anwendbar. Kein macOS-Test durchgeführt, kein konkreter studentischer macOS-Starter hier erzeugt oder als lauffähig bestätigt. E2E-Agents müssen beide passenden Einstiege erstellen und tatsächlichen Prüfstand je Plattform nennen.
+
 ## Nachprüfung 0.1.0-preview.11 – 01.12.2026
 
 - E2E-Skills/Anleitung verlangen einen projektspezifischen ausführbaren Starter. Bestehendes tools/solution.mjs und die Profilprogramme sind unverändert; keine neue universelle Camunda-/Web-Orchestrierung als getestet ausgegeben. Web- und Camunda-Profil unterscheiden allgemeine Starteranforderungen von stackabhängigen Vorbedingungen.

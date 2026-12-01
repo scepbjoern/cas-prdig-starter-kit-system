@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.0-preview.12 – 01.12.2026
+
+- Vorführstarter ausdrücklich für Windows und macOS vorsehen, je Plattform ein Aufruf, URLs und Stoppweg; gemeinsamer technischer Kern möglich.
+- Zielvorgabe im Skill verkürzt, technische Umsetzungshilfe bleibt in MULTI-REPO. Nicht geprüfte Plattformen offen ausweisen.
+
 ## 0.1.0-preview.11 – 01.12.2026
 
 - E2E-Vorführung erhält einen projektspezifischen ausführbaren Starter mit einem Startaufruf, unabhängigen Pfaden, früher Fehlerprüfung und eindeutigem Stoppweg.
