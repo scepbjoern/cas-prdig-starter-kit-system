@@ -2,7 +2,7 @@
 
 ## 1 Zweck und Prüfstand
 
-Stand 01.12.2026, preview.10. Eigener Workflow-Dienst für lokale Prototypen, **Camunda 8 Run ohne Docker**. Der Agent übernimmt Einrichtung und technische Prüfung; Menschen wählen fachliche BPMN-Abläufe und nehmen sie ab. Kein Ersatz für das eigene PRD, Schnittstellen oder eine Produktionskonfiguration.
+Stand 01.12.2026, preview.11. Eigener Workflow-Dienst für lokale Prototypen, **Camunda 8 Run ohne Docker**. Der Agent übernimmt Einrichtung und technische Prüfung; Menschen wählen fachliche BPMN-Abläufe und nehmen sie ab. Kein Ersatz für das eigene PRD, Schnittstellen oder eine Produktionskonfiguration.
 
 Erprobter Ausgangsstack: Windows x64, Camunda 8 Run **8.10.12**, gebündeltes Temurin **25.0.5.1**, H2. Im vorausgehenden Praxistest liefen Start/Stopp/Wiederanlauf, BPMN-User-Tasks, persistente Aufgabenbelege und ein separater Node-Worker (Node 24.22.3/npm 11.19.1) gegen einen ERP-Mock und Portal-Testempfänger. Ein anschliessender Windows-Praxistest bestätigt auch einen vollständigen technischen Durchstich mit echtem Portal, Worker und ERP-Mock nach gezielter Firewallklärung. Das ist kein erneuter Kompletttest dieses Profilhelfers; macOS, weitere Geräte und fachliche Gruppenabnahme bleiben offen. Der Profilprüfstand steht in VALIDATION.md des Kits.
 
@@ -51,3 +51,10 @@ Webportal und Worker sind eigene Bausteine gemäss Systemgrenzen und E2E-Verträ
 Camunda bietet native macOS-/Linux-Pakete. Dort passenden Herstellerstart und Firewallbedingungen separat prüfen, nicht den Windows-Helfer oder dessen Prüfnachweis übertragen. Kein stiller Docker-Ausweichweg. Der Agent hält fehlende Plattformprüfung offen.
 
 Herstellerquellen, geprüft am 30.11.2026: [Run-Überblick](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/), [Installation](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/), [Konfiguration/API](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/configuration/), [Modeler-Verbindung](https://docs.camunda.io/docs/components/modeler/desktop-modeler/connect-to-camunda-8/). Profilversion bewusst pflegen, keine ungeprüfte latest-Aktualisierung.
+
+
+## 6 Übergabe an den gemeinsamen Vorführstarter
+
+Die Befehle oben dienen der Einrichtung und technischen Einzelprüfung. Für die Vorführung mit den übrigen Systemen bündelt der E2E-Agent sie gemäss [Multi-Repo-Anleitung](https://github.com/scepbjoern/cas-prdig-starter-kit-e2e/blob/main/docs/MULTI-REPO.md) in einer projektspezifischen ausführbaren Starter-Datei mit einem Startaufruf. Der E2E-Starter prüft seine Benutzer-Shell und die benötigte PowerShell 7 für diesen nativen Helfer; kein Verlass auf das aktuelle Terminalverzeichnis oder dessen PATH. Unter Windows den Einstieg auch aus dem Benutzerordner prüfen, gegebenenfalls aus Windows PowerShell 5.1 nach PowerShell 7 delegieren.
+
+Über vorhandene Systemhelfer: Laufzeit starten, Topologie prüfen, passendes BPMN deployen oder vorhandenen passenden Stand verifizieren, dann Anwendungsdienste in bestätigter Reihenfolge starten. Frischen isolierten Datenbestand vom Wiederanlauf mit vorhandenen Daten und Deployment unterscheiden. Keine privaten Tokens im Manifest; Partner erhalten dasselbe passende lokale Dienstgeheimnis. Nach tatsächlicher Bereitschaft alle benötigten URLs gemeinsam anzeigen, insbesondere Tasklist und Operate getrennt neben Portal, weiteren Systemoberflächen und Health-Links. Der Stoppweg muss auch das selbst gestartete native Camunda über den Helfer beenden; vorhandene fremde Dienste erhalten. Vorprüfung, Start/Stopp und fachlicher Durchstich getrennt belegen. Die zentrale Firewallregel gilt unverändert auch vor diesem gebündelten Erststart.

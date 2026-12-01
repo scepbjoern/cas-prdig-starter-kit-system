@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.0-preview.11 – 01.12.2026
+
+- E2E-Vorführung erhält einen projektspezifischen ausführbaren Starter mit einem Startaufruf, unabhängigen Pfaden, früher Fehlerprüfung und eindeutigem Stoppweg.
+- Datenmodi, vorhandene Systemhelfer, native Dienste, lokale Dienstgeheimnisse, Bereitschaft und gesammelte URLs zentral in MULTI-REPO präzisiert; passende Profile verweisen darauf.
+- Vorprüfung, gemeinsamer Start/Stopp und fachlicher Durchstich getrennt nachweisen. Web-Stack und Camunda-Laufzeit unverändert; Common weiterhin preview.9.
+
 ## 0.1.0-preview.10 – 01.12.2026
 
 - Nativer Camunda-Erststart: lokaler Gesamtverbund pro Gerät ohne eingehende Firewallfreigabe; Windows-Abfrage ablehnen.

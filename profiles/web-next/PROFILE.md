@@ -19,3 +19,10 @@ Quellen: [Node24](https://nodejs.org/en/download/archive/v24.22.3), [Next-Sicher
 Geprüft unter Windows x64/Chrome: echter Kurs-Bootstrap mit synthetischen Grundlagen, frisches Lockfile und npm ci, Typecheck, Produktionsbuild/-start, Health und GET-API mit Fehlerfall, tatsächliche Frontendinteraktion mit Backendantwort sowie vorhandener Playwright-Kurstest gegen den Entwicklungsserver. Profil-tsconfig unverändert. npm audit meldete am Prüfdatum keine bekannten Befunde; kein umfassender Sicherheitsnachweis. Kosmetisch: favicon.ico fehlt. macOS und andere Browser nicht geprüft.
 
 Das Profil enthält den neutralen Webkern, keine Fachmasken, Beispielrollen oder Tabellen. Optionales Prisma/SQLite, Better Auth, Upload oder KI gehören nicht zum getesteten Baukasten. Nur bei tatsächlichem Bedarf ergänzen und zusammen prüfen. Mocks dürfen nach bestätigter Planung als Gesamtumfang gebaut und gezielt nachgebessert werden.
+
+
+## Übergabe an den gemeinsamen Vorführstarter
+
+Ergänzung 01.12.2026, preview.11; der oben geprüfte Paketstack bleibt unverändert. Das System dokumentiert tatsächlichen Node-/npm-Pfad und Version, Arbeitsordner, Build-/Startbefehl, Loopback-Bindung, Port, Health/Systemidentität, benötigte Konfiguration und Datenmodi. Keine Annahme, das Terminal stehe bereits im Repository oder verwende die richtige Node-Version.
+
+Für den gemeinsamen Vorführverbund verwendet der E2E-Agent diese Angaben in einer ausführbaren Starter-Datei mit einem Startaufruf, Bereitschaftsprüfung, gesammelten URLs und eigenem Stoppweg gemäss [Multi-Repo-Anleitung](https://github.com/scepbjoern/cas-prdig-starter-kit-e2e/blob/main/docs/MULTI-REPO.md). Pfade vom Skript-/Modulspeicherort ableiten; Einstieg in der vorgesehenen Benutzer-Shell aus anderem Arbeitsverzeichnis testen. Frische synthetische Daten von Wiederaufnahme unterscheiden. Bei Fehlern abbrechen, vorhandene Daten und fremde Prozesse erhalten. Für eine reine Webanwendung sind weder Camunda-/Java-Einrichtung noch deren Firewallprüfung nötig; der lokale Vorführverbund läuft über Loopback ohne eingehende Freigabe.
